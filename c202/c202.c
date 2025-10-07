@@ -153,7 +153,10 @@ void Stack_Top( const Stack *stack, char *dataPtr ) {
  * @param stack Ukazatel na inicializovanou strukturu zásobníku
  */
 void Stack_Pop( Stack *stack ) {
-	solved = false; /* V případě řešení, smažte tento řádek! */
+	if (Stack_IsEmpty(stack))
+		return;
+
+	stack->topIndex--;
 }
 
 
@@ -168,7 +171,12 @@ void Stack_Pop( Stack *stack ) {
  * @param data Znak k vložení
  */
 void Stack_Push( Stack *stack, char data ) {
-	solved = false; /* V případě řešení, smažte tento řádek! */
+	if (Stack_IsFull(stack)) {
+		Stack_Error(SERR_PUSH);
+		return;
+	}
+
+	stack->array[++stack->topIndex] = data;
 }
 
 
@@ -179,7 +187,11 @@ void Stack_Push( Stack *stack, char data ) {
  * @param stack Ukazatel na inicializovanou strukturu zásobníku
  */
 void Stack_Dispose( Stack *stack ) {
-	solved = false; /* V případě řešení, smažte tento řádek! */
+	if (stack->array != NULL) {
+		free(stack->array);
+		stack->array = NULL;
+	}
+	stack->topIndex = -1;
 }
 
 /* Konec c202.c */
