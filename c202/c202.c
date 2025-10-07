@@ -72,7 +72,19 @@ void Stack_Error( int error_code ) {
  * @param stack Ukazatel na strukturu zásobníku
  */
 void Stack_Init( Stack *stack ) {
-	solved = false; /* V případě řešení, smažte tento řádek! */
+	// checks if pointer is null
+	if (stack == NULL) {
+		Stack_Error(SERR_INIT);
+		return;
+	}
+	// allocate memory for array
+	stack->array = malloc(STACK_SIZE * sizeof(char));
+	if (stack->array == NULL) {
+		Stack_Error(SERR_INIT);
+		return;
+	}
+	// initialize topIndex
+	stack->topIndex = -1;
 }
 
 /**
